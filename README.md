@@ -3,7 +3,7 @@
 DX-BAIT is an independent Baofeng UV-32 interface research prototype. The repository contains a browser simulator, five offline mini-games, a hardware-independent C application-state core, and a compatibility evidence checklist. **It does not contain flashable firmware and must not be flashed to a radio.**
 
 ## Current milestone
-1. **Virtual interface:** black × blue UI, A/B/C display, UTC+8 clock, startup image slots, remastered dual-view spectrum analyzer and scrolling waterfall, combined APRS + Sky View mock, CW/Morse preview and device-status mock.
+1. **Virtual interface:** black × blue UI, A/B/C display, UTC+8 clock, startup image slots, remastered dual-view spectrum analyzer and scrolling waterfall, interactive APRS + Sky View mock with synthetic packet rotation and animated fictional sky markers, CW/Morse preview and device-status mock.
 2. **Arcade modules:** exactly five playable local browser games: Pac-Man-style maze chase, falling-block puzzle, Snake, Flappy Bird-style obstacle flight and Breakout-style paddle game. They use original geometric artwork and local browser logic only.
 3. **Application logic:** portable C state core in `include/dx_bait_app.h` and `src/dx_bait_app.c`, covering UI pages, power state, line selection, volume/squelch/brightness, startup slot and selected game. No hardware, RF, GPIO, GPS, Bluetooth or transmitter calls.
 4. **Hardware compatibility:** evidence checklist in `docs/UV32_COMPATIBILITY.md`. Every physical subsystem remains unverified.
