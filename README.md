@@ -21,6 +21,10 @@ This is a front-panel interaction prototype. It simulates button presses, displa
 
 The frequency-like numbers are fictional UI sample values only. They are not operating recommendations.
 
+## Product requirements
+
+The requested feature roadmap and acceptance checklist are maintained in [`docs/PRODUCT_REQUIREMENTS.md`](docs/PRODUCT_REQUIREMENTS.md). This document distinguishes browser simulations from hardware functionality.
+
 ## Project status
 
 | Component | Status |
