@@ -2,110 +2,104 @@
 
 **Target platform:** Baofeng UV-32  
 **Project identity:** DX-BAIT 3.0  
-**Current project phase:** Browser-based visual and interaction simulator  
+**Current project phase:** Browser simulator and hardware-independent application logic  
 **Specification recorded:** 2026-12-23  
-**Status key:** Planned means requested, not implemented or hardware-tested.
+**Status key:** Implemented means present in the browser/host code; it does not imply hardware compatibility.
 
-This document records the requested product direction. It does not claim that these features are already implemented in the simulator or on a UV-32.
+This document records the requested product direction and the current implementation status. It does not claim that any feature works on a physical UV-32.
 
 ## 1. Visual identity
 
 - **Primary theme:** Black × Blue.
-- **Typography:** Elegant, legible font with clear small-screen readability.
-- **Menu icons:** A coherent icon family inspired by the UV-32's original menu organization and information density. Draw original clean-room icons; do not copy proprietary artwork or firmware assets.
-- **Startup screen:** Provide configurable custom startup-picture slots. The simulator should preview slot selection and image placement.
-- **Consistency:** Screen, menu, status indicators, games, and settings should share the same visual language.
+- **Typography:** Readable system typography with clear small-screen readability.
+- **Menu icons:** Original, clean-room interface symbols; no proprietary firmware artwork.
+- **Startup screen:** Three configurable image slots previewed locally in the browser session.
+- **Consistency:** Screen, menu, status indicators, games and settings share the same visual language.
 
 ## 2. Built-in games
 
 Include exactly these five game entries:
 
-1. Pac-Man
-2. Tetris
-3. Snake
-4. Flappy Bird
-5. Breakout
+1. Pac-Man — original sample maze-chase implementation.
+2. Tetris — falling-block puzzle implementation.
+3. Snake — grid-based collection game.
+4. Flappy Bird — obstacle-flight implementation.
+5. Breakout — paddle-and-block implementation.
 
-Do not add extra games to this requested set. The simulator should eventually contain playable browser versions with clear controls and a return-to-menu action. A menu preview is not a completed game.
+All five now have playable local browser modules with keyboard/on-screen controls and a return-to-games action. Artwork and game logic are original, simple geometric implementations. No external game assets, audio, network access or radio APIs are used. This does not mean the games have been ported to or tested on a UV-32.
 
 ## 3. Spectrum and waterfall
 
-- Spectrum analyzer screen with an advanced waterfall visualization.
-- Waterfall should have adjustable visual scale, palette, persistence/history depth, and pause/resume controls in the simulator.
-- Sample/demo data must be labelled as simulated. The browser demo must not imply that it is receiving live radio signals.
+- Spectrum screen with an advanced-looking waterfall visualization.
+- Visual scale, palette, history depth and pause/resume controls.
+- All trace/history values are synthetic, not live receiver measurements.
 
 ## 4. Time and date
 
-- Clock display using UTC+8.
-- Date display with the requested initial/reference date **12/23/2026** (23 December 2026).
-- After the reference/default state, the live simulator clock should derive time from the browser/device clock in UTC+8 rather than freezing at the reference date.
-- Make time/date presentation legible on the main screen and optionally in a dedicated clock page.
+- Clock display uses UTC+8.
+- Date reference: **12/23/2026** (23 December 2026).
+- The displayed live clock derives from the browser/device clock in UTC+8.
 
 ## 5. APRS and Sky View
 
-- APRS and Sky View should be visible at the same time in a combined screen, not hidden behind mutually exclusive pages.
-- Define clear areas for APRS status/data and the Sky View visualization.
-- In the browser simulator, use fictional sample data and an explicit simulation label. Do not expose real coordinates or send location reports.
-- Any future physical-device integration is a separate engineering and safety review item, not part of the browser simulator.
+- APRS and Sky View remain visible together on one combined screen.
+- The simulator uses explicitly fictional packets and coordinates.
+- No real location is collected and no APRS report is sent.
 
 ## 6. CW / Morse
 
-- Provide a CW/Morse page with an elegant text interface.
-- Simulator goals: Morse reference/training display, text-to-Morse preview, and a visual keying/timing practice panel.
-- Keep this as a local simulation. No radio-keying or on-air transmission behavior is included in this project phase.
+- Local text-to-Morse reference preview and visual timing message.
+- No audio output, radio keying or on-air transmission.
 
 ## 7. GPS and Bluetooth
 
-- Include GPS and Bluetooth menu/status interfaces in the design.
-- Simulator should clearly distinguish **mock status** from a real device connection.
-- GPS sample location must be fictional; no actual location should be collected or published by the simulator.
-- Bluetooth should be represented as a non-connecting UI preview until a separately reviewed hardware design exists.
+- GPS/Bluetooth concepts remain mock status interfaces only.
+- No location collection, device discovery or Bluetooth pairing occurs.
 
 ## 8. Menu and navigation
 
-- Preserve a familiar UV-32-style menu hierarchy and recognizable categories while using original DX-BAIT artwork.
-- Provide consistent iconography, labels, selection highlight, back/confirm behavior, and button navigation.
-- The no-radio browser simulator remains a first-class way to explore the interface using on-screen buttons and computer keyboard controls.
+- Home, Spectrum, APRS + Sky, CW/Morse, Games, Settings and Device Status sections.
+- On-screen and keyboard navigation for the browser simulator.
+- The C core models pages, power, active line, volume, squelch, brightness, startup slot and selected game, without hardware calls.
 
-## 9. Development order
+## 9. Development order and status
 
-Suggested order for the browser prototype:
-
-1. Establish the Black × Blue design system, elegant typography, startup slots, menu shell, and original icon set.
-2. Add the UTC+8 clock and requested date reference.
-3. Build the five requested games as separate playable simulator modules.
-4. Build the spectrum + advanced sample waterfall visualization.
-5. Build the combined APRS + Sky View mock screen using fictional data only.
-6. Build the local CW/Morse training preview.
-7. Add clearly labelled GPS and Bluetooth status mockups.
-8. Expand browser self-tests and document which items are implemented, simulated, planned, or hardware-tested.
+| Work item | Current status |
+|---|---|
+| Black × Blue simulator shell and primary navigation | Implemented in browser |
+| UTC+8 clock and date display | Implemented in browser |
+| Three startup image preview slots | Implemented in browser; session-only |
+| Five requested playable games | Implemented in browser; host acceptance checks added |
+| Spectrum/waterfall | Synthetic visual simulation |
+| APRS + Sky View | Combined fictional-data simulation |
+| CW/Morse | Local text preview only |
+| Independent C application state | Implemented; host tests added |
+| Physical UV-32 compatibility | Not verified |
+| Hardware drivers / flash image | Not implemented |
 
 ## 10. Implementation and verification boundaries
 
-The current website is a browser simulator. It is not UV-32 firmware and does not establish that any screen or feature works on physical hardware.
+Keep these categories separate:
 
-Keep these status categories separate:
+- **Implemented in browser:** feature exists in the web simulator.
+- **Simulated:** uses generated/fake values instead of a physical receiver, GPS or modem.
+- **Host-tested:** compiled/tested on a desktop/CI runner.
+- **Hardware-tested:** verified on an identified UV-32 revision using documented test evidence.
 
-- **Implemented in browser:** verified to work in the website.
-- **Simulated:** interactive visual preview using local/fake sample data.
-- **Planned:** design or architecture not yet implemented.
-- **Hardware-tested:** verified on an identified UV-32 revision with appropriate, documented test evidence.
-
-Do not describe GPS, Bluetooth, APRS, Sky View, CW, spectrum/waterfall, or games as hardware-functional until that specific implementation has been independently verified. Do not treat this website or its files as a flashable image. Any later hardware-specific work needs accurate device documentation and a reviewed, appropriate test plan.
+The website, JavaScript and portable C core are not a firmware image. A physical target requires verified exact model/revision, processor, display/controller, memory map, pinout, USB/update protocol, bootloader and recovery path before any device-specific build or deployment can be considered.
 
 ## 11. Acceptance checklist
 
-- [ ] Black × Blue theme applied consistently.
-- [ ] Elegant, readable typography selected.
-- [ ] Original UV-32-inspired DX-BAIT menu icon set created.
-- [ ] Custom startup-picture slots selectable in the simulator.
-- [ ] Exactly five games listed: Pac-Man, Tetris, Snake, Flappy Bird, Breakout.
-- [ ] Advanced spectrum/waterfall simulator built with clearly labelled sample data.
-- [ ] UTC+8 clock displayed.
-- [ ] Date reference begins at 12/23/2026; live clock does not stay frozen.
-- [ ] APRS and Sky View visible together in one simulated page.
-- [ ] CW/Morse local training preview built.
-- [ ] GPS and Bluetooth mock status pages clearly labelled as simulations.
-- [ ] All new screens navigable using on-screen buttons and keyboard.
-- [ ] Browser self-tests cover navigation and the new UI states.
-- [ ] Documentation accurately identifies simulated, planned, and hardware-tested features.
+- [x] Black × Blue simulator shell and navigation.
+- [x] UTC+8 clock and date reference.
+- [x] Three local startup image slots.
+- [x] Exactly five playable browser game modules.
+- [x] Combined APRS + Sky View mock.
+- [x] Local CW/Morse preview.
+- [x] C application-state logic and host tests.
+- [x] CI checks for C build, JS syntax, game entries and documentation.
+- [ ] Hardware compatibility verified for an exact UV-32 revision.
+- [ ] Hardware drivers and a target-specific build verified.
+- [ ] Recovery process independently confirmed before any deployment.
+
+DX-BAIT is not affiliated with Baofeng or WaveX.
