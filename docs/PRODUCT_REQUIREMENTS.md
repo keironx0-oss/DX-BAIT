@@ -30,9 +30,11 @@ All five now have playable local browser modules with keyboard/on-screen control
 
 ## 3. Spectrum and waterfall
 
-- Spectrum screen with an advanced-looking waterfall visualization.
-- Visual scale, palette, history depth and pause/resume controls.
-- All trace/history values are synthetic, not live receiver measurements.
+- Remastered dual-view spectrum analyzer with a frequency-domain trace and a separate scrolling waterfall spectrogram.
+- Synthetic multi-peak signal with grid, dB scale, center/span readouts, peak frequency/level metrics and optional peak-hold overlay.
+- Wide / mid / narrow span, four palettes, adjustable waterfall history, pause/resume, clear-history and reset-peak controls.
+- Responsive canvas sizing for desktop and mobile browsers.
+- All trace/history values are synthetic, not live receiver measurements; the analyzer does not access a receiver or radio hardware.
 
 ## 4. Time and date
 
@@ -70,7 +72,7 @@ All five now have playable local browser modules with keyboard/on-screen control
 | UTC+8 clock and date display | Implemented in browser |
 | Three startup image preview slots | Implemented in browser; session-only |
 | Five requested playable games | Implemented in browser; host acceptance checks added |
-| Spectrum/waterfall | Synthetic visual simulation |
+| Spectrum/waterfall | Remastered synthetic panorama analyzer and scrolling spectrogram |
 | APRS + Sky View | Combined fictional-data simulation |
 | CW/Morse | Local text preview only |
 | Independent C application state | Implemented; host tests added |
@@ -94,6 +96,7 @@ The website, JavaScript and portable C core are not a firmware image. A physical
 - [x] UTC+8 clock and date reference.
 - [x] Three local startup image slots.
 - [x] Exactly five playable browser game modules.
+- [x] Remastered synthetic spectrum trace and scrolling waterfall visualizer.
 - [x] Combined APRS + Sky View mock.
 - [x] Local CW/Morse preview.
 - [x] C application-state logic and host tests.
