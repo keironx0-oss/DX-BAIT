@@ -6,7 +6,7 @@
   'use strict';
   const root = document.getElementById('gamePreview');
   if (!root) return;
-  let timer = 0, raf = 0, keyHandler = null, running = false;
+  let timer = 0, raf = 0, keyHandler = null, extraCleanup = null, running = false;
   const names = ['Pac-Man', 'Tetris', 'Snake', 'Flappy Bird', 'Breakout'];
   const byId = id => document.getElementById(id);
   const setStatus = value => { const el = byId('arcadeStatus'); if (el) el.textContent = value; };
@@ -16,7 +16,8 @@
     if (timer) clearInterval(timer);
     if (raf) cancelAnimationFrame(raf);
     if (keyHandler) document.removeEventListener('keydown', keyHandler, true);
-    timer = 0; raf = 0; keyHandler = null;
+    if (extraCleanup) extraCleanup();
+    timer = 0; raf = 0; keyHandler = null; extraCleanup = null;
   }
   function bindKeys(handler) {
     keyHandler = event => {
@@ -155,7 +156,9 @@
     function move(d) { if(d==='left')paddle.x-=22;if(d==='right')paddle.x+=22; }
     ui.setInput(move);
     bindKeys(key=>{if(key==='arrowleft'||key==='a'){left=true;return true}if(key==='arrowright'||key==='d'){right=true;return true}return false;});
-    document.addEventListener('keyup', e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')right=false;});
+    const releaseKey = e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')right=false;};
+    document.addEventListener('keyup', releaseKey);
+    extraCleanup = () => document.removeEventListener('keyup', releaseKey);
     c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();paddle.x=(e.clientX-r.left)/r.width*c.width-paddle.w/2;});
     ui.setLaunch(start); start();
   }
@@ -205,7 +208,7 @@
     function end(msg){ui.setRunning(false);ui.setStatus(msg+' · SCORE '+score+' · RESTART TO PLAY');}
     function step(){if(!ui.isRunning())return;if(!collide(piece.x,piece.y+1,piece.shape))piece.y++;else merge();draw();}
     function start(){board=Array.from({length:rows},()=>Array(cols).fill(0));score=0;drop=0;last=0;ui.setScore(0);ui.setRunning(true);spawn();ui.setStatus('RUNNING · BUILD AND CLEAR ROWS');draw();ui.setTimer(step,520);}
-    function move(d){if(!ui.isRunning())return;if(d==='left'&&!collide(piece.x-1,piece.y,piece.shape))piece.x--;if(d==='right'&&!collide(piece.x+1,piece.y,piece.shape))piece.x++;if(d==='down')step();if(d==='up'||d==='action'){const r=rotate(piece.shape);if(!collide(piece.x,piece.y,r))piece.shape=r;}if(d==='action'&&ui.isRunning()){while(!collide(piece.x,piece.y+1,piece.shape))piece.y++;step();}draw();}
+    function move(d){if(!ui.isRunning())return;if(d==='left'&&!collide(piece.x-1,piece.y,piece.shape))piece.x--;if(d==='right'&&!collide(piece.x+1,piece.y,piece.shape))piece.x++;if(d==='down')step();if(d==='up'){const r=rotate(piece.shape);if(!collide(piece.x,piece.y,r))piece.shape=r;}if(d==='action'&&ui.isRunning()){while(!collide(piece.x,piece.y+1,piece.shape))piece.y++;step();}draw();}
     ui.setInput(move);
     bindKeys(key=>{const map={arrowleft:'left',a:'left',arrowright:'right',d:'right',arrowdown:'down',s:'down',arrowup:'up',w:'up',' ':'action'};if(map[key]){move(map[key]);return true;}return false;});
     ui.setLaunch(start);start();
