@@ -9,8 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile and run hardware-independent tests
+      - name: Compile and run hardware-independent C tests
         run: make test
+      - name: Syntax-check arcade JavaScript without running it
+        run: node --check games.js
+      - name: Run offline arcade acceptance tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check the five requested game entries
         run: |
           test "$(grep -o 'data-game="' index.html | wc -l)" -eq 5
