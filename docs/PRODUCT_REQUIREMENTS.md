@@ -45,8 +45,9 @@ All five now have playable local browser modules with keyboard/on-screen control
 ## 5. APRS and Sky View
 
 - APRS and Sky View remain visible together on one combined screen.
-- The simulator uses explicitly fictional packets and coordinates.
-- No real location is collected and no APRS report is sent.
+- The APRS mock rotates through a small local set of clearly fictional sample packets, with pause/resume controls.
+- Sky View shows decorative synthetic markers and orbit guides; no satellite ephemeris is loaded.
+- No real location is collected, no network feed is queried, and no APRS report is sent.
 
 ## 6. CW / Morse
 
@@ -97,7 +98,7 @@ The website, JavaScript and portable C core are not a firmware image. A physical
 - [x] Three local startup image slots.
 - [x] Exactly five playable browser game modules.
 - [x] Remastered synthetic spectrum trace and scrolling waterfall visualizer.
-- [x] Combined APRS + Sky View mock.
+- [x] Combined APRS + Sky View mock with local synthetic packet rotation, pause/resume and decorative sky markers.
 - [x] Local CW/Morse preview.
 - [x] C application-state logic and host tests.
 - [x] CI checks for C build, JS syntax, game entries and documentation.
