@@ -1,51 +1,37 @@
 # DX-BAIT 3.0 — Virtual Radio Lab
 
-A browser-only, button-operated radio interface simulator for exploring the DX-BAIT visual design without owning or connecting a radio.
+DX-BAIT is an independent Baofeng UV-32 interface research prototype. Current deliverables are a browser simulator and a hardware-independent C application-state core. **This repository does not contain flashable firmware and must not be flashed to a radio.**
 
-## Try it now
+## Current milestone
+1. **Virtual interface:** black × blue UI, A/B/C display, UTC+8 clock, startup image slots, spectrum/waterfall demo, combined APRS + Sky View mock, CW/Morse preview, device-status mock and exactly five game entries.
+2. **Application logic:** portable C state core in `include/dx_bait_app.h` and `src/dx_bait_app.c`; no hardware, RF, GPIO, GPS, Bluetooth or transmitter calls.
+3. **Hardware compatibility:** evidence checklist in `docs/UV32_COMPATIBILITY.md`. Every physical subsystem remains unverified.
+4. **Testing:** browser self-test in the Device Status page and host C tests using `make test`.
 
-Open the GitHub Pages site after Pages is enabled, or open `index.html` directly in a desktop browser. No installation, backend, USB connection, or radio is required.
+## Run the virtual interface
+Open `index.html` in a modern browser or use the repository's GitHub Pages deployment. No install, backend, radio, USB connection or permissions are needed. All radio-like values and APRS/GPS/satellite data are fictional.
 
-### Controls
+## Run the C application-core tests
+Requires a C11 compiler and Make:
+```sh
+make test
+```
+The test binary is built locally in `build/`; it is not firmware.
 
-- Click the on-screen controls or use your keyboard.
-- `M`: open menu; `Enter`: select; `Esc`: back.
-- Arrow keys: navigate; `1`, `2`, `3`: select display lines A, B, C.
-- `+` / `-`: adjust the selected line's fictional sample value.
-- `P`: toggle simulator power; `V`: switch VFO/Memory preview; `Tab`: cycle lines.
-- Use the numeric keypad to preview button input. Reset Demo restores the initial state.
-
-## What this is — and is not
-
-This is a front-panel interaction prototype. It simulates button presses, display selection, menu navigation, volume/squelch indicators, and sample values entirely in the browser. It does **not** communicate with a physical radio, access a USB/serial port, generate RF, or implement radio transmission/reception.
-
-The frequency-like numbers are fictional UI sample values only. They are not operating recommendations.
-
-## Product requirements
-
-The requested feature roadmap and acceptance checklist are maintained in [`docs/PRODUCT_REQUIREMENTS.md`](docs/PRODUCT_REQUIREMENTS.md). This document distinguishes browser simulations from hardware functionality.
-
-## Project status
-
-| Component | Status |
+## Feature status
+| Area | Status |
 |---|---|
-| Browser front-panel simulator | Implemented |
-| Clickable keypad and navigation buttons | Implemented |
-| Keyboard shortcuts | Implemented |
-| A/B/C screen line selection | Simulated |
-| Menu, VFO/Memory, volume and squelch previews | Simulated |
-| Hardware drivers / LCD / keypad integration | Not implemented |
-| Radio protocol or RF functions | Not implemented |
-| Flashable firmware | Not included |
+| Browser UI shell and controls | Implemented as simulator |
+| Spectrum / waterfall | Synthetic visual demo |
+| APRS + Sky View | Combined fictional-data mock |
+| CW / Morse | Local text conversion preview |
+| Startup image slots | Local browser-session preview |
+| Five requested game entries | Menu previews; playable modules planned |
+| Hardware-independent C state logic | Implemented; host tests supplied |
+| UV-32 hardware compatibility | Not verified |
+| Hardware drivers / RF / flashing | Not implemented; out of scope |
 
-## Run locally
+## Safety and compatibility boundary
+Do not connect this prototype to a transmitter or treat sample values as operating instructions. No RF transmission, receiver control, real GPS collection, Bluetooth pairing, or APRS reporting is implemented. Hardware integration requires exact UV-32 revision identification, trusted documentation, electrical review, a verified recovery path and separately approved test gates. See `docs/UV32_COMPATIBILITY.md`.
 
-Download or clone this repository and open `index.html`. It is a static site; no build step is required.
-
-## GitHub Pages
-
-In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. GitHub will provide the published URL when deployment completes.
-
-## Safety and project boundary
-
-DX-BAIT is an independent interface prototype and is not affiliated with Baofeng or the WaveX project. Do not treat this browser demo as firmware, and do not flash it to a device.
+DX-BAIT is not affiliated with Baofeng or WaveX.
