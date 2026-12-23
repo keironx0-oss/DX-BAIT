@@ -1,53 +1,47 @@
-# DX-BAIT 3.0 — UV-32 Radio Lab (prototype 0.1.0)
+# DX-BAIT 3.0 — Virtual Radio Lab
 
-DX-BAIT is a clean-room starter for a UV-32-inspired firmware project. It contains:
+A browser-only, button-operated radio interface simulator for exploring the DX-BAIT visual design without owning or connecting a radio.
 
-- A dark, original browser dashboard and interactive radio-screen simulator.
-- A no-radio test bench with 13 model checks and downloadable text reports.
-- A local settings lab, rounded spectrum mock-up, show/hide waterfall preview, and example A/B/C display slots.
-- A small hardware-independent C core with native unit tests.
-- An optional Clang ARM Cortex-M0 **compile-only** check that emits an object file, not a bootable image.
+## Try it now
 
-## Open the website
+Open the GitHub Pages site after Pages is enabled, or open `index.html` directly in a desktop browser. No installation, backend, USB connection, or radio is required.
 
-Open `website/index.html` in a modern desktop browser. Everything in the simulator is local sample data. It does not communicate with a radio. No backend or package installation is needed. The optional USB port-permission check is described in `website/README.md`; it sends no bytes.
+### Controls
 
-## Run the checks
+- Click the on-screen controls or use your keyboard.
+- `M`: open menu; `Enter`: select; `Esc`: back.
+- Arrow keys: navigate; `1`, `2`, `3`: select display lines A, B, C.
+- `+` / `-`: adjust the selected line's fictional sample value.
+- `P`: toggle simulator power; `V`: switch VFO/Memory preview; `Tab`: cycle lines.
+- Use the numeric keypad to preview button input. Reset Demo restores the initial state.
 
-Requirements: Python 3, Node.js 18+ and a C compiler.
+## What this is — and is not
 
-```sh
-make test
-```
+This is a front-panel interaction prototype. It simulates button presses, display selection, menu navigation, volume/squelch indicators, and sample values entirely in the browser. It does **not** communicate with a physical radio, access a USB/serial port, generate RF, or implement radio transmission/reception.
 
-Optional architecture compile check (requires Clang):
+The frequency-like numbers are fictional UI sample values only. They are not operating recommendations.
 
-```sh
-make arm-check
-```
+## Project status
 
-`make arm-check` only compiles the hardware-independent C core for the ARMv6-M/Cortex-M0 instruction target. It does not link a radio image.
-
-## Current status
-
-| Area | Status |
+| Component | Status |
 |---|---|
-| Website simulator | Implemented as a local visual demo |
-| A/B/C display slots | Simulated display state only |
-| Spectrum and waterfall | Generated visual sample data only |
-| Settings and theme controls | Browser-local demo settings |
-| Browser self-tests | 13 model/DOM checks |
-| C logic core | Implemented and host-tested |
-| UV-32 hardware abstraction layer | Not implemented |
-| LCD/keypad/radio/GPS/memory drivers | Not implemented |
-| Firmware image / flashing | Not included |
+| Browser front-panel simulator | Implemented |
+| Clickable keypad and navigation buttons | Implemented |
+| Keyboard shortcuts | Implemented |
+| A/B/C screen line selection | Simulated |
+| Menu, VFO/Memory, volume and squelch previews | Simulated |
+| Hardware drivers / LCD / keypad integration | Not implemented |
+| Radio protocol or RF functions | Not implemented |
+| Flashable firmware | Not included |
 
-APRS/Sky View and Morse are labelled as planned concepts in the simulator, not working features. Games are listed as launcher previews; actual game engines are not included in this first starter. The frequency counter, Clock, GPS and Zones are likewise UI previews, not hardware-connected applications.
+## Run locally
 
-## Hardware and licensing boundary
+Download or clone this repository and open `index.html`. It is a static site; no build step is required.
 
-This repository is a fresh implementation of generic UI and portable application logic. It does not copy WaveX source code, fonts, icons, artwork or its flashing mechanism. Public hardware facts are referenced in `docs/HARDWARE_BASELINE.md`.
+## GitHub Pages
 
-The original WaveX project is GPL-3.0 and has its own license and safety notes: https://github.com/uv32-wavex/wavex-uv32. DX-BAIT is not affiliated with or endorsed by Baofeng or the WaveX maintainers.
+In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. GitHub will provide the published URL when deployment completes.
 
-**Do not flash this project.** It is not a firmware image. The UV-32 public hardware notes warn that no factory firmware file is available to restore the original stock firmware. Any future hardware work must begin with the exact radio revision and a verified recovery plan.
+## Safety and project boundary
+
+DX-BAIT is an independent interface prototype and is not affiliated with Baofeng or the WaveX project. Do not treat this browser demo as firmware, and do not flash it to a device.
