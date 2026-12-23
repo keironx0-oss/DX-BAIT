@@ -1,0 +1,23 @@
+name: DX-BAIT checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  host-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run hardware-independent tests
+        run: make test
+      - name: Check the five requested game entries
+        run: |
+          test "$(grep -o 'data-game="' index.html | wc -l)" -eq 5
+          grep -q 'Pac-Man' index.html
+          grep -q 'Tetris' index.html
+          grep -q 'Snake' index.html
+          grep -q 'Flappy Bird' index.html
+          grep -q 'Breakout' index.html
+      - name: Check compatibility boundary is documented
+        run: grep -q 'NOT VERIFIED' docs/UV32_COMPATIBILITY.md
