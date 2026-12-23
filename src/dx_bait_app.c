@@ -19,13 +19,15 @@ void dx_app_step_line(dx_app_state_t *s, int8_t direction) {
 void dx_app_adjust_volume(dx_app_state_t *s, int8_t delta) {
   if (!s) return;
   int16_t v = (int16_t)s->volume + delta;
-  if (v < 0) v = 0; if (v > DXBAIT_VOLUME_MAX) v = DXBAIT_VOLUME_MAX;
+  if (v < 0) v = 0;
+  if (v > DXBAIT_VOLUME_MAX) v = DXBAIT_VOLUME_MAX;
   s->volume = (uint8_t)v;
 }
 void dx_app_adjust_squelch(dx_app_state_t *s, int8_t delta) {
   if (!s) return;
   int16_t v = (int16_t)s->squelch + delta;
-  if (v < 0) v = 0; if (v > DXBAIT_SQUELCH_MAX) v = DXBAIT_SQUELCH_MAX;
+  if (v < 0) v = 0;
+  if (v > DXBAIT_SQUELCH_MAX) v = DXBAIT_SQUELCH_MAX;
   s->squelch = (uint8_t)v;
 }
 void dx_app_toggle_mode(dx_app_state_t *s) {
