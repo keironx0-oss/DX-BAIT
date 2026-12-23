@@ -33,3 +33,21 @@ jobs:
           ! grep -Eq 'navigator\\.(geolocation|bluetooth|serial)|fetch\\(|XMLHttpRequest|WebSocket' aprs-sky.js
       - name: Check compatibility boundary is documented
         run: grep -q 'NOT VERIFIED' docs/UV32_COMPATIBILITY.md
+      - name: Set up Node.js for browser tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser tests
+        run: npx playwright test
+      - name: Upload browser test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dxbait-playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
