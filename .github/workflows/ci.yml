@@ -15,6 +15,7 @@ jobs:
         run: |
           node --check games.js
           node --check spectrum.js
+          node --check aprs-sky.js
       - name: Run offline arcade acceptance tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check the five requested game entries
@@ -25,5 +26,10 @@ jobs:
           grep -q 'Snake' index.html
           grep -q 'Flappy Bird' index.html
           grep -q 'Breakout' index.html
+      - name: Check APRS and Sky View remain a local synthetic demo
+        run: |
+          grep -q 'aprs-sky.js' index.html
+          grep -q 'DXBAIT_APRS_SKY_DEMO' aprs-sky.js
+          ! grep -Eq 'navigator\\.(geolocation|bluetooth|serial)|fetch\\(|XMLHttpRequest|WebSocket' aprs-sky.js
       - name: Check compatibility boundary is documented
         run: grep -q 'NOT VERIFIED' docs/UV32_COMPATIBILITY.md
