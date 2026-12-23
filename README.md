@@ -3,11 +3,11 @@
 DX-BAIT is an independent Baofeng UV-32 interface research prototype. The repository contains a browser simulator, five offline mini-games, a hardware-independent C application-state core, and a compatibility evidence checklist. **It does not contain flashable firmware and must not be flashed to a radio.**
 
 ## Current milestone
-1. **Virtual interface:** black × blue UI, A/B/C display, UTC+8 clock, startup image slots, spectrum/waterfall demo, combined APRS + Sky View mock, CW/Morse preview and device-status mock.
+1. **Virtual interface:** black × blue UI, A/B/C display, UTC+8 clock, startup image slots, remastered dual-view spectrum analyzer and scrolling waterfall, combined APRS + Sky View mock, CW/Morse preview and device-status mock.
 2. **Arcade modules:** exactly five playable local browser games: Pac-Man-style maze chase, falling-block puzzle, Snake, Flappy Bird-style obstacle flight and Breakout-style paddle game. They use original geometric artwork and local browser logic only.
 3. **Application logic:** portable C state core in `include/dx_bait_app.h` and `src/dx_bait_app.c`, covering UI pages, power state, line selection, volume/squelch/brightness, startup slot and selected game. No hardware, RF, GPIO, GPS, Bluetooth or transmitter calls.
 4. **Hardware compatibility:** evidence checklist in `docs/UV32_COMPATIBILITY.md`. Every physical subsystem remains unverified.
-5. **Testing:** browser self-test in the Device Status page, C host tests with `make test`, JavaScript syntax checks and Python arcade acceptance tests in CI.
+5. **Testing:** browser self-test in the Device Status page, C host tests with `make test`, JavaScript syntax checks for the game and spectrum modules, plus Python acceptance tests in CI.
 
 ## Run the virtual interface
 Open `index.html` in a modern browser or use the repository's GitHub Pages deployment. No backend, radio connection, USB access, location permission or network service is required for gameplay. All radio-like values and APRS/GPS/satellite data are fictional.
@@ -27,7 +27,7 @@ The test binary is built locally in `build/`; it is not firmware.
 |---|---|
 | Browser UI shell and controls | Implemented as simulator |
 | Five requested game entries | Implemented as offline browser mini-games |
-| Spectrum / waterfall | Synthetic visual demo |
+| Spectrum / waterfall | Remastered synthetic panorama trace, peak hold, adjustable span/palette/history and scrolling spectrogram |
 | APRS + Sky View | Combined fictional-data mock |
 | CW / Morse | Local text conversion preview |
 | Startup image slots | Local browser-session preview |
