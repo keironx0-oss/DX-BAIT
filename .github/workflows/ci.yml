@@ -11,8 +11,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile and run hardware-independent C tests
         run: make test
-      - name: Syntax-check arcade JavaScript without running it
-        run: node --check games.js
+      - name: Syntax-check browser JavaScript without running it
+        run: |
+          node --check games.js
+          node --check spectrum.js
       - name: Run offline arcade acceptance tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check the five requested game entries
