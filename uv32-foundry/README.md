@@ -4,13 +4,9 @@ UV32 FOUNDRY is an original, clean-room browser simulator and software architect
 
 It is **not a flashable firmware image** and currently has no physical-radio drivers, programming protocol, transmitter/receiver control, bootloader access, Bluetooth pairing, device discovery, location collection, or radio update workflow.
 
-## Open the simulator
+## Project contents
 
-Open `index.html` directly in a modern browser, or serve this folder as a static site. It has no backend and no package installation requirement. On GitHub Pages, the expected subpath is:
-
-`https://<account>.github.io/DX-BAIT/uv32-foundry/`
-
-The URL works only if GitHub Pages is enabled for the repository.
+This companion branch contains architecture and compatibility documentation. The complete browser-simulator source bundle is provided as `uv32-foundry-v0.1.0.zip` in the project delivery conversation. Extract the archive, then open `uv32-foundry/index.html` in a modern browser. It has no backend or package installation requirement.
 
 ## Current modules
 
@@ -37,14 +33,14 @@ RadioFoundry's published compatibility list includes the Baofeng **DM-32UV**. Th
 
 ## Validation
 
-Run:
+Run these commands from the extracted `uv32-foundry/` directory:
 
 ```sh
 node --check app.js
 python3 test_app.py
 ```
 
-The checks validate the static simulator only. They do not establish physical device compatibility.
+The checks validate the static simulator only. They do not establish physical device compatibility. In the delivered development environment, JavaScript syntax validation passed and all 6 automated structural/guardrail tests passed; a manual interactive browser run was not performed.
 
 ## Branding and safety
 
