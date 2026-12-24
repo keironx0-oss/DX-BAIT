@@ -65,6 +65,13 @@ All five now have playable local browser modules with keyboard/on-screen control
 - On-screen and keyboard navigation for the browser simulator.
 - The C core models pages, power, active line, volume, squelch, brightness, startup slot and selected game, without hardware calls.
 
+## 8.1 Front-panel interface refresh
+
+- A custom inline SVG depicts a Baofeng UV-32-inspired handheld radio and identifies the artwork as an illustrative concept, not a verified physical control layout.
+- The home screen pairs the device illustration with a remastered navigation cluster, radio shortcut keys, a 12-key numeric keypad, quick volume/squelch/tune controls, and Settings / Status / Spectrum links.
+- On-screen digits append to a local number-entry preview; Clear resets it; Enter confirms the preview; * cycles the selected A/B/C line; # displays the scan preview.
+- The visual refresh uses original SVG and CSS, keeps the black × blue theme, and does not add hardware or browser-device permissions.
+
 ## 9. Development order and status
 
 | Work item | Current status |
